@@ -1,0 +1,412 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top,#2c1a1a,#111111 45%,#050505);
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+}
+
+/* ---------------- Loader ---------------- */
+
+.loader{
+
+    position:absolute;
+
+    width:100%;
+
+    text-align:center;
+
+    transition:.8s;
+
+}
+
+.loader h2{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:28px;
+
+    margin-bottom:30px;
+
+}
+
+.loading-bar{
+
+    width:260px;
+
+    height:8px;
+
+    background:#222;
+
+    margin:auto;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.loading-progress{
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#FFD54F,#ffeaa7);
+
+    animation:load 2s linear;
+
+}
+
+.loader p{
+
+    margin-top:15px;
+
+    color:#FFD54F;
+
+}
+
+/* ---------------- Player ---------------- */
+
+.player{
+
+    width:92%;
+
+    max-width:420px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    box-shadow:0 0 40px rgba(0,0,0,.45);
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+.player h1{
+
+    font-family:'Playfair Display',serif;
+
+    margin-bottom:18px;
+
+    font-size:34px;
+
+}
+
+.intro{
+
+    color:#d9d9d9;
+
+    line-height:1.6;
+
+    margin-bottom:35px;
+
+}
+
+/* ---------------- Vinilo ---------------- */
+
+.vinyl{
+
+    position:relative;
+
+    width:230px;
+
+    height:230px;
+
+    margin:auto;
+
+    margin-bottom:35px;
+
+}
+
+.record{
+
+    position:absolute;
+
+    width:230px;
+
+    height:230px;
+
+    background:#101010;
+
+    border-radius:50%;
+
+    left:0;
+
+    top:0;
+
+    box-shadow:
+
+    inset 0 0 0 4px #1d1d1d,
+
+    inset 0 0 0 12px #2c2c2c,
+
+    inset 0 0 0 20px #111,
+
+    0 0 35px rgba(0,0,0,.6);
+
+}
+
+.record::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    background:#FFD54F;
+
+    border-radius:50%;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+}
+
+#photo{
+
+    position:absolute;
+
+    width:170px;
+
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    top:30px;
+
+    left:30px;
+
+    border:5px solid white;
+
+    transition:1s;
+
+    box-shadow:0 0 25px rgba(255,255,255,.2);
+
+}
+
+/* ---------------- Texto ---------------- */
+
+.player h2{
+
+    margin-bottom:6px;
+
+    font-size:28px;
+
+}
+
+.player span{
+
+    color:#FFD54F;
+
+}
+
+/* ---------------- Barra ---------------- */
+
+.progress{
+
+    width:100%;
+
+    height:7px;
+
+    background:#222;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:30px;
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#FFD54F,#ffeaa7);
+
+    transition:4s linear;
+
+}
+
+.time{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:10px;
+
+    color:#999;
+
+    font-size:14px;
+
+}
+
+/* ---------------- Botón ---------------- */
+
+button{
+
+    margin-top:35px;
+
+    border:none;
+
+    background:#FFD54F;
+
+    color:#111;
+
+    padding:16px 28px;
+
+    border-radius:40px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+.message{
+
+    margin-top:30px;
+
+    color:#ddd;
+
+    line-height:1.7;
+
+    font-style:italic;
+
+}
+
+/* ---------------- Animaciones ---------------- */
+
+.spin{
+
+    animation:rotate 12s linear infinite;
+
+}
+
+@keyframes rotate{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes load{
+
+    from{
+
+        width:0%;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+.player{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+    transition:1s;
+
+}
+
+.player.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+.vinyl::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:170px;
+
+    height:170px;
+
+    background:#FFD54F;
+
+    border-radius:50%;
+
+    top:30px;
+
+    left:30px;
+
+    filter:blur(45px);
+
+    opacity:.18;
+
+    z-index:-1;
+
+}
